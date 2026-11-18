@@ -1,0 +1,6 @@
+comparison_group,n_observations,n_errors,error_rate,n_with_gap,gap_p25,gap_median,gap_p75
+agree,4589,2081,0.45347570276748744,4589,0.014490137136571546,0.0534221757191119,0.1427767356240347
+disagree,409,219,0.5354523227383863,409,0.012172486759882695,0.04129775114168999,0.15148335656839462
+excluded_tied_preferred_class,0,0,,0,,,
+excluded_missing_gap,2,0,0.0,0,,,
+excluded_other_undefined,0,0,,0,,,

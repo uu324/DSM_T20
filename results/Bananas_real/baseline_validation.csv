@@ -1,0 +1,13 @@
+check,status,detail
+reference_observation_count,PASS,"reference=5000, logged=5000"
+logged_observation_count,PASS,"reference=5000, logged=5000"
+observation_ids,PASS,0 mismatches across 5000 observations
+predicted_classes,PASS,0 mismatches across 5000 observations
+true_classes,PASS,0 mismatches across 5000 observations
+rules_before_prediction,PASS,0 mismatches across 5000 observations
+rules_after_update,PASS,0 mismatches across 5000 observations
+final_accuracy,PASS,"reference=0.54, logged=0.54"
+reference_training_updates,PASS,"reference=5000, logged=5000"
+logged_training_updates,PASS,"reference=5000, logged=5000"
+reference_prediction_fallbacks,PASS,"reference=0, logged=0"
+final_learned_state,PASS,"reference=True, logged=True"
