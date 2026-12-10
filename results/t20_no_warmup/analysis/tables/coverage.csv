@@ -1,0 +1,49 @@
+group,n,n_correct,n_errors,error_rate,accuracy,mean_raw_gap,median_raw_gap,mean_normalized_gap,mean_top1_activation,mean_top2_activation,mean_rules,creation_attempts,attempt_rate,retained_creations,retained_rate,at_cap_n,attempts_at_cap,attempts_below_cap,attempt_rate_at_cap,attempt_rate_below_cap,future_attempt_n,future_attempt_rate,future_retained_n,future_retained_rate,limited,dataset,model,seed
+Eligible,19600,10549,9051,0.4617857142857143,0.5382142857142858,0.0001722675324783912,1.865248226340377e-05,0.0001562551663325851,0.5555198230508507,0.5553475555183722,5.0,18776,0.9579591836734694,0,0.0,19600,18776,0,0.9579591836734694,,19590,1.0,19590,0.0,False,ConceptDrift_Agrawal,safe_baseline,42
+Global,19600,10549,9051,0.4617857142857143,0.5382142857142858,0.0001722675324783912,1.865248226340377e-05,0.0001562551663325851,0.5555198230508507,0.5553475555183722,5.0,18776,0.9579591836734694,0,0.0,19600,18776,0,0.9579591836734694,,19590,1.0,19590,0.0,False,ConceptDrift_Agrawal,safe_baseline,42
+Insufficient rules,0,0,0,,,,,,,,,0,,0,,0,0,0,,,0,,0,,True,ConceptDrift_Agrawal,safe_baseline,42
+Invalid activation pair,0,0,0,,,,,,,,,0,,0,,0,0,0,,,0,,0,,True,ConceptDrift_Agrawal,safe_baseline,42
+Undefined preference,0,0,0,,,,,,,,,0,,0,,0,0,0,,,0,,0,,True,ConceptDrift_Agrawal,safe_baseline,42
+Calibration unavailable,0,0,0,,,,,,,,,0,,0,,0,0,0,,,0,,0,,True,ConceptDrift_Agrawal,safe_baseline,42
+Eligible,19600,10211,9389,0.47903061224489796,0.520969387755102,0.0015504077923055425,0.0001678723403705,0.0008077571905454426,0.9996784074576566,0.9981279996653512,5.0,18776,0.9579591836734694,0,0.0,19600,18776,0,0.9579591836734694,,19590,1.0,19590,0.0,False,ConceptDrift_Agrawal,pa_baseline,42
+Global,19600,10211,9389,0.47903061224489796,0.520969387755102,0.0015504077923055425,0.0001678723403705,0.0008077571905454426,0.9996784074576566,0.9981279996653512,5.0,18776,0.9579591836734694,0,0.0,19600,18776,0,0.9579591836734694,,19590,1.0,19590,0.0,False,ConceptDrift_Agrawal,pa_baseline,42
+Insufficient rules,0,0,0,,,,,,,,,0,,0,,0,0,0,,,0,,0,,True,ConceptDrift_Agrawal,pa_baseline,42
+Invalid activation pair,0,0,0,,,,,,,,,0,,0,,0,0,0,,,0,,0,,True,ConceptDrift_Agrawal,pa_baseline,42
+Undefined preference,0,0,0,,,,,,,,,0,,0,,0,0,0,,,0,,0,,True,ConceptDrift_Agrawal,pa_baseline,42
+Calibration unavailable,0,0,0,,,,,,,,,0,,0,,0,0,0,,,0,,0,,True,ConceptDrift_Agrawal,pa_baseline,42
+Eligible,16000,8092,7908,0.49425,0.50575,0.0005117324755514359,2.9607386378527334e-05,0.00047304551236185526,0.5491382360590904,0.548626503583539,5.0,15827,0.9891875,0,0.0,16000,15827,0,0.9891875,,15990,1.0,15990,0.0,False,RandomRBFDrift_synth,safe_baseline,42
+Global,16000,8092,7908,0.49425,0.50575,0.0005117324755514359,2.9607386378527334e-05,0.00047304551236185526,0.5491382360590904,0.548626503583539,5.0,15827,0.9891875,0,0.0,16000,15827,0,0.9891875,,15990,1.0,15990,0.0,False,RandomRBFDrift_synth,safe_baseline,42
+Insufficient rules,0,0,0,,,,,,,,,0,,0,,0,0,0,,,0,,0,,True,RandomRBFDrift_synth,safe_baseline,42
+Invalid activation pair,0,0,0,,,,,,,,,0,,0,,0,0,0,,,0,,0,,True,RandomRBFDrift_synth,safe_baseline,42
+Undefined preference,0,0,0,,,,,,,,,0,,0,,0,0,0,,,0,,0,,True,RandomRBFDrift_synth,safe_baseline,42
+Calibration unavailable,0,0,0,,,,,,,,,0,,0,,0,0,0,,,0,,0,,True,RandomRBFDrift_synth,safe_baseline,42
+Eligible,16000,8099,7901,0.4938125,0.5061875,0.0051173247555144465,0.0002960738637853,0.002829085373491848,0.9913823605909045,0.9862650358353899,5.0,15827,0.9891875,0,0.0,16000,15827,0,0.9891875,,15990,1.0,15990,0.0,False,RandomRBFDrift_synth,pa_baseline,42
+Global,16000,8099,7901,0.4938125,0.5061875,0.0051173247555144465,0.0002960738637853,0.002829085373491848,0.9913823605909045,0.9862650358353899,5.0,15827,0.9891875,0,0.0,16000,15827,0,0.9891875,,15990,1.0,15990,0.0,False,RandomRBFDrift_synth,pa_baseline,42
+Insufficient rules,0,0,0,,,,,,,,,0,,0,,0,0,0,,,0,,0,,True,RandomRBFDrift_synth,pa_baseline,42
+Invalid activation pair,0,0,0,,,,,,,,,0,,0,,0,0,0,,,0,,0,,True,RandomRBFDrift_synth,pa_baseline,42
+Undefined preference,0,0,0,,,,,,,,,0,,0,,0,0,0,,,0,,0,,True,RandomRBFDrift_synth,pa_baseline,42
+Calibration unavailable,0,0,0,,,,,,,,,0,,0,,0,0,0,,,0,,0,,True,RandomRBFDrift_synth,pa_baseline,42
+Eligible,1848,246,1602,0.8668831168831169,0.1331168831168831,0.0001237656103439682,0.0,0.00011809843567245282,0.5277460626478977,0.5276222970375536,5.0,748,0.40476190476190477,0,0.0,1848,748,0,0.40476190476190477,,1838,0.9923830250272034,1838,0.0,False,ImageSegments_real,safe_baseline,42
+Global,1848,246,1602,0.8668831168831169,0.1331168831168831,0.0001237656103439682,0.0,0.00011809843567245282,0.5277460626478977,0.5276222970375536,5.0,748,0.40476190476190477,0,0.0,1848,748,0,0.40476190476190477,,1838,0.9923830250272034,1838,0.0,False,ImageSegments_real,safe_baseline,42
+Insufficient rules,0,0,0,,,,,,,,,0,,0,,0,0,0,,,0,,0,,True,ImageSegments_real,safe_baseline,42
+Invalid activation pair,0,0,0,,,,,,,,,0,,0,,0,0,0,,,0,,0,,True,ImageSegments_real,safe_baseline,42
+Undefined preference,0,0,0,,,,,,,,,0,,0,,0,0,0,,,0,,0,,True,ImageSegments_real,safe_baseline,42
+Calibration unavailable,0,0,0,,,,,,,,,0,,0,,0,0,0,,,0,,0,,True,ImageSegments_real,safe_baseline,42
+Eligible,1848,363,1485,0.8035714285714286,0.19642857142857142,0.0022277809861914436,0.0,0.0011963003498903526,0.9994291276621584,0.9972013466759669,5.0,748,0.40476190476190477,0,0.0,1848,748,0,0.40476190476190477,,1838,0.9923830250272034,1838,0.0,False,ImageSegments_real,pa_baseline,42
+Global,1848,363,1485,0.8035714285714286,0.19642857142857142,0.0022277809861914436,0.0,0.0011963003498903526,0.9994291276621584,0.9972013466759669,5.0,748,0.40476190476190477,0,0.0,1848,748,0,0.40476190476190477,,1838,0.9923830250272034,1838,0.0,False,ImageSegments_real,pa_baseline,42
+Insufficient rules,0,0,0,,,,,,,,,0,,0,,0,0,0,,,0,,0,,True,ImageSegments_real,pa_baseline,42
+Invalid activation pair,0,0,0,,,,,,,,,0,,0,,0,0,0,,,0,,0,,True,ImageSegments_real,pa_baseline,42
+Undefined preference,0,0,0,,,,,,,,,0,,0,,0,0,0,,,0,,0,,True,ImageSegments_real,pa_baseline,42
+Calibration unavailable,0,0,0,,,,,,,,,0,,0,,0,0,0,,,0,,0,,True,ImageSegments_real,pa_baseline,42
+Eligible,4000,2133,1867,0.46675,0.53325,0.07900578561289129,0.05345481827456415,0.0608325285228983,0.723309837762554,0.6443040521496628,5.0,3574,0.8935,0,0.0,4000,3574,0,0.8935,,3990,1.0,3990,0.0,False,Bananas_real,safe_baseline,42
+Global,4000,2133,1867,0.46675,0.53325,0.07900578561289129,0.05345481827456415,0.0608325285228983,0.723309837762554,0.6443040521496628,5.0,3574,0.8935,0,0.0,4000,3574,0,0.8935,,3990,1.0,3990,0.0,False,Bananas_real,safe_baseline,42
+Insufficient rules,0,0,0,,,,,,,,,0,,0,,0,0,0,,,0,,0,,True,Bananas_real,safe_baseline,42
+Invalid activation pair,0,0,0,,,,,,,,,0,,0,,0,0,0,,,0,,0,,True,Bananas_real,safe_baseline,42
+Undefined preference,0,0,0,,,,,,,,,0,,0,,0,0,0,,,0,,0,,True,Bananas_real,safe_baseline,42
+Calibration unavailable,0,0,0,,,,,,,,,0,,0,,0,0,0,,,0,,0,,True,Bananas_real,safe_baseline,42
+Eligible,4000,2075,1925,0.48125,0.51875,0.15801157122578263,0.1069096365491283,0.09953038879661083,0.9466196755251078,0.7886081042993252,5.0,3574,0.8935,0,0.0,4000,3574,0,0.8935,,3990,1.0,3990,0.0,False,Bananas_real,pa_baseline,42
+Global,4000,2075,1925,0.48125,0.51875,0.15801157122578263,0.1069096365491283,0.09953038879661083,0.9466196755251078,0.7886081042993252,5.0,3574,0.8935,0,0.0,4000,3574,0,0.8935,,3990,1.0,3990,0.0,False,Bananas_real,pa_baseline,42
+Insufficient rules,0,0,0,,,,,,,,,0,,0,,0,0,0,,,0,,0,,True,Bananas_real,pa_baseline,42
+Invalid activation pair,0,0,0,,,,,,,,,0,,0,,0,0,0,,,0,,0,,True,Bananas_real,pa_baseline,42
+Undefined preference,0,0,0,,,,,,,,,0,,0,,0,0,0,,,0,,0,,True,Bananas_real,pa_baseline,42
+Calibration unavailable,0,0,0,,,,,,,,,0,,0,,0,0,0,,,0,,0,,True,Bananas_real,pa_baseline,42

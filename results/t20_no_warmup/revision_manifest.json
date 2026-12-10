@@ -1,0 +1,25 @@
+{
+  "source": ".",
+  "seed": 42,
+  "datasets": [
+    "ConceptDrift_Agrawal",
+    "RandomRBFDrift_synth",
+    "ImageSegments_real",
+    "Bananas_real"
+  ],
+  "models": {
+    "safe_baseline": {
+      "max_rules": 5,
+      "tau_merge": 0.62
+    },
+    "pa_baseline": {
+      "max_rules": 5,
+      "C": 0.25,
+      "tau_merge": 0.68
+    }
+  },
+  "warmup": 0,
+  "preprocessing": "full_stream_min_max",
+  "rolling_window": 500,
+  "assessment": "first scored chronological prefix excluded from assessment"
+}
