@@ -1,0 +1,5 @@
+n,valid_frac,accuracy,rules_created,rules_removed,merges,final_rules,max_rules_seen,a1_mean,auroc_raw,auroc_norm,raw_mean,raw_median,raw_mean_correct,raw_mean_wrong,raw_frac_below_1e-3,norm_mean,norm_median,norm_mean_correct,norm_mean_wrong,norm_frac_below_1e-3,dataset,model,max_rules
+2310,0.9991,0.1853,889,2,0,5,5,0.9994,0.5978,0.5978,0.00385,0.0,0.00454,0.0037,0.9636,0.00098,0.0,0.00106,0.00096,0.9645,ImageSegments_real,PA,5
+2310,0.9991,0.1333,889,2,0,5,5,0.5277,0.4568,0.4568,0.00021,0.0,0.00011,0.00023,0.9679,9e-05,0.0,4e-05,0.0001,0.9705,ImageSegments_real,Safe,5
+5000,0.9996,0.5288,4347,2,0,5,5,0.9491,0.544,0.5404,0.15623,0.10379,0.16699,0.14416,0.0198,0.05889,0.03244,0.06228,0.05509,0.0568,Bananas_real,PA,5
+5000,0.9996,0.54,4347,2,0,5,5,0.7245,0.5849,0.582,0.07811,0.05189,0.0869,0.0678,0.0354,0.03001,0.01817,0.03304,0.02646,0.0828,Bananas_real,Safe,5

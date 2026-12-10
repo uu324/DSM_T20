@@ -1,24 +1,12 @@
 """
-gap_analysis.py  --  everything for the top-1/top-2 rule gap in ONE file.
-
   1. gap_features / probe / class_agreement   per-sample gap, read-only (never edits a model)
   2. Welford / GapMonitor                     O(1)-memory running statistics (streaming requirement)
   3. compute_gaps / summarize_gaps / plot_gaps  prequential run + summary + figure, any dataset
 
-Put it in src/ next to ENF_UnimNeuron_PA.py and ENF_UnimNeuron_Safe.py.
-
 Gap definitions (a1 >= a2 are the two largest rule activations, S = sum of all):
     raw  = a1 - a2
     norm = (a1 - a2) / S   = p1 - p2, the gap of the sum-normalised activations the models use
-    rel  = (a1 - a2) / a1
-
-Typical use
------------
-    from gap_analysis import compute_gaps, plot_gaps, summarize_gaps
-    df = compute_gaps(frame, target="class", model="PA")        # pandas DataFrame
-    df = compute_gaps((X, y), model="Safe")                     # numpy arrays
-    df = compute_gaps(stream, model="PA", n_classes=2)          # river-style stream of (x, y)
-    plot_gaps(df, title="MyData / PA", path="gap.png"); print(summarize_gaps(df))
+    rel  = (a1 - a2) / a1  #achei suficiente analizar apenas um tipo de normalização
 """
 from __future__ import annotations
 
@@ -31,15 +19,10 @@ import pandas as pd
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
-# ======================================================================
-# 1-2) per-sample gap and streaming statistics
-# ======================================================================
-
 EPS = 1e-12
 
-
 # ----------------------------------------------------------------------
-# 1) Per-sample gap
+# 1) calculate gap for each sample
 # ----------------------------------------------------------------------
 def gap_features(acts) -> dict:
     """Gap features for ONE sample. O(R log R), R <= 5-6 rules."""
@@ -66,7 +49,7 @@ def gap_features(acts) -> dict:
 
 def probe(model, x):
     """
-    Read-only probe. Call it in the prequential loop BEFORE model.partial_fit.
+    Read-only probe.
     Returns (gap_features dict, activations array).
     """
     acts, _ = model._compute_rule_activations_and_dists(np.asarray(x, float).ravel())
@@ -74,7 +57,7 @@ def probe(model, x):
 
 
 # ----------------------------------------------------------------------
-# 2) Optional: do the two competing rules vote for the same class?
+# 2) do the two competing rules vote for the same class? -> K
 # ----------------------------------------------------------------------
 def dominant_classes(model) -> np.ndarray:
     """Dominant class of each rule. PA: argmax of W rows; Safe: argmax of class_probs."""
@@ -94,7 +77,7 @@ def class_agreement(model, winner: int, runner: int) -> float:
 
 
 # ----------------------------------------------------------------------
-# 3) O(1)-memory running statistics (no stored history)
+# 3) memory running statistics 
 # ----------------------------------------------------------------------
 class Welford:
     """Streaming mean / variance."""
@@ -118,7 +101,6 @@ class GapMonitor:
       - Welford mean/var (all samples, correct only, wrong only)
       - EMA of the gap (fast drift tracking)
       - fixed-bin histogram with per-bin error counters
-    Memory is O(n_bins), independent of stream length.
     """
     def __init__(self, n_bins: int = 20, hi: float = 1.0, ema_alpha: float = 0.01):
         self.n_bins, self.hi, self.alpha = n_bins, hi, ema_alpha
@@ -146,9 +128,6 @@ class GapMonitor:
 # 3) prequential run, summary, plots
 # ======================================================================
 
-# ----------------------------------------------------------------------
-# helpers
-# ----------------------------------------------------------------------
 class _OnlineMinMax:
     """Leak-free min-max scaling to [0,1]: uses only samples seen so far."""
     def __init__(self):
@@ -206,9 +185,7 @@ def _build_model(model, d, n_classes, max_rules, model_kwargs):
 
 
 def _track_events(mdl):
-    """Passive call-through wrappers that count rule creations and merges.
-    (A rule created and merged in the same step leaves no trace in the rule list,
-    so object identities alone would miss it.)"""
+    """Passive call-through wrappers that count rule creations and merges."""
     ev = {"create": 0, "merge": 0}
     if hasattr(mdl, "_create_rule"):
         orig_c = mdl._create_rule
@@ -234,7 +211,7 @@ def compute_gaps(data, model="PA", target=None, n_classes=None, n_max=None,
                  max_rules=5, normalize=True, model_kwargs=None,
                   check_passive=False) -> pd.DataFrame:
     """
-    Run a prequential (test-then-train) pass and return one row per sample.
+    Run a prequential pass and return one row per sample.
 
     Parameters
     ----------
@@ -245,15 +222,6 @@ def compute_gaps(data, model="PA", target=None, n_classes=None, n_max=None,
     max_rules  rule cap passed to the built-in models (paper: 5).
     normalize  online min-max to [0,1] (set False if your data is already scaled).
     check_passive  also run without the probe and assert predictions are identical.
-
-    Returned columns
-    ----------------
-    t, y, y_hat, correct,
-    a1, a2, raw, norm, rel, valid, winner, runner, kappa, n_rules,
-    created, removed
-        raw  = a1 - a2
-        norm = (a1 - a2) / sum(activations)     (gap of the activations the model uses)
-        rel  = (a1 - a2) / a1
     """
     if n_classes is None:
         n_classes = _infer_n_classes(data, target)
@@ -307,6 +275,18 @@ def compute_gaps(data, model="PA", target=None, n_classes=None, n_max=None,
 # ----------------------------------------------------------------------
 # 2) SUMMARISE
 # ----------------------------------------------------------------------
+def auroc(err, score) -> float:
+    """P(a random wrong prediction has a higher score than a random correct one). 0.5 = chance.
+    Use score = -gap: then a high value means 'small gap goes with error'."""
+    from scipy.stats import rankdata
+    err = np.asarray(err, bool); score = np.asarray(score, float)
+    n1, n0 = int(err.sum()), int((~err).sum())
+    if n1 == 0 or n0 == 0:
+        return float("nan")
+    r = rankdata(score)
+    return float((r[err].sum() - n1 * (n1 + 1) / 2) / (n1 * n0))
+
+
 def summarize_gaps(df: pd.DataFrame) -> dict:
     v = df[df.valid]
     out = dict(n=len(df), valid_frac=round(df.valid.mean(), 4),
@@ -315,6 +295,8 @@ def summarize_gaps(df: pd.DataFrame) -> dict:
                merges=int(df.merges.sum()), final_rules=int(df.n_rules_after.iloc[-1]),
                max_rules_seen=int(df.n_rules_after.max()),
                a1_mean=round(v.a1.mean(), 4))
+    out["auroc_raw"] = round(auroc(v.correct == 0, -v.raw), 4)     
+    out["auroc_norm"] = round(auroc(v.correct == 0, -v.norm), 4)
     for col in ("raw", "norm"):
         out[f"{col}_mean"] = round(v[col].mean(), 5)
         out[f"{col}_median"] = round(v[col].median(), 5)
@@ -329,14 +311,7 @@ def summarize_gaps(df: pd.DataFrame) -> dict:
 # ----------------------------------------------------------------------
 def plot_gaps(df: pd.DataFrame, title: str = "", drift_at=None, window: int = 500,
               n_deciles: int = 10, path=None, show_creations: bool = True):
-    """
-    2x2 figure:
-      top-left     raw gap distribution, correct vs wrong
-      top-right    normalised gap distribution, correct vs wrong
-      bottom-left  rolling mean of raw (left axis) and normalised (right axis) gap over time
-      bottom-right error rate per gap decile (1 = smallest gap)
-    drift_at : int or list of ints, optional vertical lines for known drift points.
-    """
+
     import matplotlib
     if path is not None:
         matplotlib.use("Agg")
@@ -385,3 +360,54 @@ def plot_gaps(df: pd.DataFrame, title: str = "", drift_at=None, window: int = 50
         fig.savefig(path, dpi=130)
         plt.close(fig)
     return fig
+
+
+# ======================================================================
+# 4) drift periods and rule creation
+# ======================================================================
+def period_table(df: pd.DataFrame, edges) -> pd.DataFrame:
+    """Error, gaps, a1, rules and gap-as-error-detector AUROC inside consecutive step ranges."""
+    rows = []
+    for lo, hi in zip(edges[:-1], edges[1:]):
+        w = df[(df.t >= lo) & (df.t < hi)]
+        v = w[w.valid]
+        if len(w) == 0:
+            continue
+        rows.append({"steps": f"{lo}-{hi}", "n": len(w), "error": 1 - w.correct.mean(),
+                     "raw_gap": v.raw.mean(), "norm_gap": v.norm.mean(), "a1": v.a1.mean(),
+                     "rules": w.n_rules_after.mean(), "creations": int(w.create_calls.sum()),
+                     "auroc_gap": auroc(v.correct == 0, -v.norm) if len(v) > 50 else float("nan")})
+    return pd.DataFrame(rows).set_index("steps")
+
+
+def creation_analysis(df: pd.DataFrame, event_col: str = "created", prev_window: int = 20,
+                      radius: int = 200) -> dict:
+    """
+      d_gap  = gap at the creation step minus the median gap of its controls   (same step: gap BEFORE the update)
+      d_prev = mean gap of the prev_window steps before it minus the same for its controls
+      d_a1   = a1 at the creation step minus the median a1 of its controls
+    """
+    from scipy.stats import binomtest
+    d = df.copy()
+    d["prev_gap"] = d.norm.shift(1).rolling(prev_window, min_periods=prev_window).mean()
+    ev = d[(d[event_col] == 1) & d.valid & d.prev_gap.notna()]
+    pool = d[(d[event_col] == 0) & d.valid & d.prev_gap.notna()]
+    rec = []
+    for _, e in ev.iterrows():
+        c = pool[(abs(pool.t - e.t) <= radius) & (pool.n_rules == e.n_rules)]
+        if len(c) >= 5:
+            rec.append(dict(t=e.t, d_gap=e.norm - c.norm.median(), d_prev=e.prev_gap - c.prev_gap.median(),
+                            d_a1=e.a1 - c.a1.median()))
+    out = {"events": int(d[event_col].sum()), "events_used": len(rec),
+           "median_event_step": float(ev.t.median()) if len(ev) else float("nan")}
+    if len(rec) >= 8:
+        r = pd.DataFrame(rec)
+        for k in ("d_gap", "d_prev", "d_a1"):
+            nz = r[k].abs() > 1e-12                      # exact ties carry no information: drop them
+            below = int((r[k][nz] < 0).sum())
+            out[f"{k}_median"] = float(f"{float(r[k].median()):.3g}")
+            out[f"{k}_n_untied"] = int(nz.sum())
+            if nz.sum() >= 8:
+                out[f"{k}_share_below_controls"] = round(below / int(nz.sum()), 3)
+                out[f"{k}_sign_test_p"] = round(float(binomtest(below, int(nz.sum()), 0.5).pvalue), 4)
+    return out

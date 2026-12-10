@@ -1,0 +1,9 @@
+model,config,accuracy,creation_attempts,survived_creations,merges,final_rules,max_rules_seen,raw_median,norm_median,a1_mean,frac_gap_below_1e3,seconds
+Safe,cap5 (paper),0.6004,4555,9,0,5,5,2e-05,1e-05,0.5555,0.9674,4
+Safe,"no cap, merge unreachable (default)",0.6016,69,69,0,69,69,0.00156,5e-05,0.9853,0.4174,24
+Safe,"no cap, merge on, tau=0.62",0.6014,75,41,34,41,41,0.00571,0.00022,0.976,0.1807,18
+Safe,"no cap, merge on, tau=0.8",0.6014,73,58,15,58,58,0.00207,7e-05,0.9848,0.3766,21
+Safe,"no cap, merge on, tau=0.9",0.6016,67,65,2,65,65,0.00164,5e-05,0.9852,0.4152,23
+Safe,"no cap, merge on, tau=0.95",0.6018,67,66,1,66,66,0.00161,5e-05,0.9853,0.4192,23
+PA,cap5 (paper),0.5632,4555,9,0,5,5,0.00022,4e-05,0.9996,0.8311,4
+PA,no cap,0.5632,69,69,0,69,69,0.0,0.0,1.0,0.9926,28
